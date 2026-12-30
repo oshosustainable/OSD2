@@ -1,45 +1,27 @@
-import React from "react";
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
-import "./counter.css";
-
-const Stat = ({ end, title }) => {
-  const { ref, inView } = useInView({ triggerOnce: true });
-
-  return (
-    <div className="stat">
-      <div ref={ref} className="stat-value">
-        {inView ? <CountUp start={0} end={end} duration={4.8} /> : 0}
-        <span>+</span>
-      </div>
-      <div className="stat-title">{title}</div>
-    </div>
-  );
-};
+import CountUp from 'react-countup'
+import { useInView } from 'react-intersection-observer'
+import { stats } from '../data/content'
 
 const Counter = () => {
-  const stats = [
-    { end: 1000, title: "Designs" },
-    { end: 10, title: "Constructions" },
-    { end: 150, title: "Interiors" },
-    { end: 10, title: "Years" },
-  ];
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.3 })
 
   return (
-    <div id="counter-back">
-      <div id="stats">
-        <h1>Overview</h1>
+    <section className="stats" ref={ref} aria-label="Company overview">
+      <dl className="container stats-grid">
+        {stats.map(({ value, label }) => (
+          <div className="stat" key={label}>
+            <dt>{label}</dt>
+            <dd aria-label={`${value}+`}>
+              <span aria-hidden="true">
+                {inView ? <CountUp end={value} duration={1.8} separator="," /> : value.toLocaleString('en-US')}
+                <span className="stat-plus">+</span>
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
 
-        <div className="stats-container">
-          {stats.map((stat, index) => (
-            <Stat key={index} {...stat} />
-          ))}
-        </div>
-
-        <h2>"Years of Experience, Solutions with Precision."</h2>
-      </div>
-    </div>
-  );
-};
-
-export default Counter;
+export default Counter

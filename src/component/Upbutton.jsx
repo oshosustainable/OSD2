@@ -1,32 +1,28 @@
-import React,{useEffect} from 'react';
-import './upbutton.css';
+import { useEffect, useState } from 'react'
+import { LuArrowUp } from 'react-icons/lu'
 
 const Upbutton = () => {
+  const [visible, setVisible] = useState(false)
 
-    useEffect(()=>{
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 600)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-        const handleScroll = () => {
-            const button = document.getElementById("upbutton");
-            if(window.scrollY > 400){
-                button.style.display = 'block';
-            }
-            if(window.scrollY < 400){
-                button.style.display = 'none';
-            }
-        };
-        window.addEventListener("scroll",handleScroll);
-        return () => window.removeEventListener("scroll",handleScroll)
-    },[])
+  if (!visible) return null
 
-    
-    function handleClick(){
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    return(
-        <>
-            <button id='upbutton' onClick={handleClick}>↑</button>  
-        </>
-    );
+  return (
+    <button
+      type="button"
+      className="to-top"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+    >
+      <LuArrowUp aria-hidden="true" />
+    </button>
+  )
 }
 
 export default Upbutton

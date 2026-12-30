@@ -1,31 +1,21 @@
-import React from "react";
-import "./companies.css";
+import { clients } from '../data/content'
 
-import client1 from "./images/clients/adbl.png";
-import client2 from "./images/clients/court.png";
-import client3 from "./images/clients/buddha.png";
-import client4 from "./images/clients/mbbl.png";
-import client5 from "./images/clients/daraz.png";
-import client6 from "./images/clients/socialdev.png";
-import client7 from "./images/clients/swiss.png";
-
-const clients = [client1, client2, client3, client4, client5, client6, client7];
-
-const Companies = () => {
-  return (
-    <div className="companies-section">
-      <h2>Our Clients</h2>
-      <div className="companies-slider">
-        <div className="companies-track">
-          {clients.concat(clients).map((client, index) => (
-            <div className="companies-item" key={index}>
-              <img src={client} height={120} width={300} alt="Client Logo" />
-            </div>
-          ))}
-        </div>
-      </div>
+const Companies = () => (
+  <section className="section clients">
+    <div className="container">
+      <ul className="clients-grid">
+        <li className="clients-head">
+          <p className="eyebrow">Our clients</p>
+          <h2>Trusted by leading institutions</h2>
+        </li>
+        {clients.map((c) => (
+          <li key={c.name}>
+            <img src={c.src} alt={c.name} title={c.name} width="300" height="120" loading="lazy" />
+          </li>
+        ))}
+      </ul>
     </div>
-  );
-};
+  </section>
+)
 
-export default Companies;
+export default Companies

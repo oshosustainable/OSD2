@@ -1,18 +1,17 @@
-import React from 'react'
-import Navbar from '../component/Navbar'
-import Footer from '../component/Footer'
 import Career from '../component/Career'
-import Upbutton from '../component/Upbutton'
+import { PageHeader } from '../component/Shared'
+import { img } from '../data/content'
 
-const CareerWebpage = () => {
-  return (
-    <>
-    <Navbar/>
-    <Career/>
-    <Footer/>
-    <Upbutton/>
-    </>
-  )
-}
+const CareerWebpage = () => (
+  <>
+    <PageHeader
+      title="Careers"
+      text="Opportunities in architecture, engineering and construction."
+      image={img('galary6.jpg')}
+      pos="50% 40%"
+    />
+    <Career />
+  </>
+)
 
 export default CareerWebpage

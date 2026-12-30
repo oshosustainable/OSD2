@@ -1,38 +1,27 @@
-import React from 'react'
-import Navbar from '../component/Navbar'
-import Footer from '../component/Footer'
-import Carousle from '../component/Carousle'
-import About from '../component/About'
-import Contact from '../component/Contact'
-import Services from '../component/Services'
+import Hero from '../component/Hero'
 import Counter from '../component/Counter'
-import Testimonial from '../component/Testimonial'
-import Companies from '../component/Companies'
-import Upbutton from '../component/Upbutton'
-import SloganBanner from '../component/SloganBanner'
-import Faqs from '../component/Faqs'
-import Gallery from '../component/Gallery'
+import About from '../component/About'
+import Services from '../component/Services'
+import { FeaturedProjects } from '../component/Projects'
 import WhyUs from '../component/WhyUs'
+import Companies from '../component/Companies'
+import Gallery from '../component/Gallery'
+import Faqs from '../component/Faqs'
+import Contact from '../component/Contact'
 
-const Homepage = () => {
-  return (
-    <>
-    <Navbar/>
-    <Carousle/>
-    <SloganBanner/>
-    <About/>
-    <Counter/>
-    {/* <Testimonial/> */}
-    <Services/>
-    <WhyUs/>
-    <Companies/>
-    <Gallery/>
-    <Faqs/>
-    <Contact/>
-    <Footer/>
-    <Upbutton/>
-    </>
-  )
-}
+const Homepage = () => (
+  <>
+    <Hero />
+    <Counter />
+    <About />
+    <Services />
+    <FeaturedProjects />
+    <WhyUs />
+    <Companies />
+    <Gallery />
+    <Faqs />
+    <Contact />
+  </>
+)
 
 export default Homepage

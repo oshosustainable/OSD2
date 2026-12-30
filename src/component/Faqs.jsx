@@ -1,83 +1,48 @@
-import React, { useState } from 'react';
-import { color, motion } from 'framer-motion';
-import 'bootstrap-icons/font/bootstrap-icons.css';
-import './faqs.css';
-import faqimage from './images/faqs.png';
+import { useState } from 'react'
+import { LuMinus, LuPlus } from 'react-icons/lu'
+import { company, faqs } from '../data/content'
 
+const Faqs = () => {
+  const [open, setOpen] = useState(0)
 
-
-function Faqs() {
-    const faqs = [
-        {
-            question: "What services does your company provide in construction and design?",
-            answer: "Our company offers a comprehensive range of services including architectural design, construction management, project planning, structural engineering, civil works, interior design, and landscaping. We handle both residential and commercial projects with a focus on quality and timely delivery."
-        },
-        {
-            question: "How can I get a project quote or consultation?",
-            answer: "To get a project quote or consultation, simply reach out to us via our contact page or call our office. We will schedule a meeting to discuss your requirements and provide a tailored solution that fits your budget and project needs."
-        },
-        {
-            question: "How do you ensure the quality of construction in your projects?",
-            answer: "We follow strict quality control measures by using high-grade materials, conducting regular site inspections, and ensuring compliance with local building codes and standards. Our team of experienced professionals ensures that every project is executed to perfection."
-        },
-        {
-            question: "What steps do you take to ensure safety at construction sites?",
-            answer: "Safety is a top priority in all our projects. We follow rigorous safety protocols, provide proper training for our workers, use safety equipment, and conduct regular safety audits to minimize risks and prevent accidents on site."
-        },
-        {
-            question: "How do you handle project timelines and deadlines?",
-            answer: "We use efficient project management techniques to ensure that projects are completed on schedule. Our team carefully plans every phase of construction, anticipates potential delays, and works diligently to meet deadlines, ensuring minimal disruption to your project."
-        },
-        
-    ];
-
-    const [openIndex, setOpenIndex] = useState(null);
-
-    const handleClick = (index) => {
-        setOpenIndex(openIndex === index ? null : index);
-    };
-
-    return (
-        <div className="faq-container" id='faq-container'>
-            <div className="faq-image">
-                <motion.img 
-                    src={faqimage} 
-                    alt="" 
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.4 }}
-                    viewport={{ once: true }}
-                />
-            </div>
-            <div className="faq-questions">
-            <h1 style={{ textAlign: 'left', marginTop: '0px',marginBottom: '25px', fontSize: '40px' }}>FAQs?</h1>
-                {faqs.map((faq, index) => (
-                    <motion.div 
-                        key={index} 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        viewport={{ once: false }}
-                    >
-                        <div className={`question${index + 1}`} onClick={() => handleClick(index)}>
-                            {faq.question}
-                            <a><i className={`bi ${openIndex === index ? 'bi-chevron-up' : 'bi-chevron-down'}`} style={{color:'black'}}></i></a>
-                        </div>
-                        
-                        <motion.div 
-                            className={`anscss ${openIndex === index ? 'show' : ''}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={openIndex === index ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            style={{ fontSize: '15px' }}
-                        >
-                            {faq.answer}
-                        </motion.div>
-                    </motion.div>
-                ))}
-            </div>
+  return (
+    <section className="section">
+      <div className="container faq">
+        <div>
+          <p className="eyebrow">FAQ</p>
+          <h2>Frequently asked questions</h2>
+          <p className="section-lead">
+            Answers to common questions about working with us. For anything else, call our office
+            on <a className="inline-link" href={company.phoneHref}>{company.phone}</a>.
+          </p>
         </div>
-    );
+        <div className="faq-list">
+          {faqs.map((f, i) => {
+            const isOpen = open === i
+            return (
+              <div className={`faq-item ${isOpen ? 'is-open' : ''}`} key={f.q}>
+                <h3>
+                  <button
+                    type="button"
+                    id={`faq-q-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                  >
+                    {f.q}
+                    {isOpen ? <LuMinus aria-hidden="true" /> : <LuPlus aria-hidden="true" />}
+                  </button>
+                </h3>
+                <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={!isOpen}>
+                  <p>{f.a}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
 }
 
-export default Faqs;
+export default Faqs

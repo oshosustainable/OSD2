@@ -1,18 +1,18 @@
-import React from 'react'
-import Navbar from '../component/Navbar'
-import Footer from '../component/Footer'
-import Allprojects from '../component/Allprojects'
-import Upbutton from '../component/Upbutton'
+import { AllProjects } from '../component/Projects'
+import { CallToAction, PageHeader } from '../component/Shared'
+import { img } from '../data/content'
 
-const ProjectsWebpage = () => {
-  return (
-    <>
-    <Navbar/>
-    <Allprojects/>
-    <Footer/>
-    <Upbutton/>
-    </>
-  )
-}
+const ProjectsWebpage = () => (
+  <>
+    <PageHeader
+      title="Projects"
+      text="A selection of our public, commercial and residential work."
+      image={img('main6.jpg')}
+      pos="50% 55%"
+    />
+    <AllProjects />
+    <CallToAction />
+  </>
+)
 
 export default ProjectsWebpage

@@ -1,18 +1,19 @@
-import React from 'react'
-import Navbar from '../component/Navbar'
-import Footer from '../component/Footer'
 import Contact from '../component/Contact'
-import Upbutton from '../component/Upbutton'
+import Faqs from '../component/Faqs'
+import { PageHeader } from '../component/Shared'
+import { img } from '../data/content'
 
-const ContactWebpage = () => {
-  return (
-    <>
-    <Navbar/>
-    <Contact/>
-    <Footer/> 
-    <Upbutton/>
-    </>
-  )
-}
+const ContactWebpage = () => (
+  <>
+    <PageHeader
+      title="Contact"
+      text="Request a consultation or ask us about your project."
+      image={img('main5.jpg')}
+      pos="50% 8%"
+    />
+    <Contact showMap />
+    <Faqs />
+  </>
+)
 
 export default ContactWebpage

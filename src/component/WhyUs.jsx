@@ -1,55 +1,29 @@
-import React from "react";
-import { motion } from "framer-motion";
-import "./whyus.css";
+import { img, reasons } from '../data/content'
+import { Icon } from './Shared'
 
-const WhyUs = () => {
-  const features = [
-    {
-      icon: "🔒",
-      title: "Sustainable Solutions",
-      description: "We prioritize eco-friendly designs and sustainable development practices."
-    },
-    {
-      icon: "🎧",
-      title: "Reliable Support",
-      description: "Dedicated customer support to guide you at every stage of your project."
-    },
-    {
-      icon: "🌍",
-      title: "Eco-Conscious",
-      description: "We integrate sustainable practices that minimize environmental impact and promote a healthier planet."
-    },
-    {
-      icon: "⚡",
-      title: "Efficient & Fast",
-      description: "Our processes ensure quick turnaround times while maintaining high-quality standards."
-    },
-  ];
-
-  return (
-    <section className="why-us">
-      <div className="why-container">
-        <h2 className="why-us-title">Why Choose OSD2?</h2>
-        <div className="features">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              className={`feature ${index % 2 !== 0 ? "reverse" : ""}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-            >
-              <div className="icon">{feature.icon}</div>
-              <div>
-                <h4 className="feature-title">{feature.title}</h4>
-                <p className="feature-description">{feature.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+const WhyUs = () => (
+  <section className="section section-dark">
+    <div className="container why">
+      <div>
+        <p className="eyebrow">Why choose OSD2</p>
+        <h2>Years of experience, solutions with precision.</h2>
+        <p className="section-lead">
+          Sustainability in every structure, excellence in every design. We work closely with
+          each client to deliver buildings that are dependable, efficient and built to last.
+        </p>
+        <img className="why-img" src={img('galary3.jpg')} alt="Aerial view of a site master plan" loading="lazy" />
       </div>
-    </section>
-  );
-};
+      <div className="why-grid">
+        {reasons.map((r) => (
+          <div className="why-item" key={r.title}>
+            <span className="icon-box"><Icon name={r.icon} /></span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)
 
-export default WhyUs;
+export default WhyUs

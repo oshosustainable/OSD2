@@ -1,0 +1,30 @@
+{
+  "siteUrl": "https://www.oshosustainable.com.np",
+  "pages": {
+    "/": {
+      "file": "index.html",
+      "title": "Architecture & Construction Firm in Kathmandu | OSD2",
+      "description": "Osho Sustainable Designers and Developers (OSD2) provides architectural design, construction and interior design in Kathmandu and across Nepal."
+    },
+    "/about": {
+      "file": "about.html",
+      "title": "About Us & Our Services | OSD2 Kathmandu",
+      "description": "Learn about OSD2, led by Ar. Suresh Paudyal, and our services: design and build, supervision, interiors, sustainable design, Vastu and valuation."
+    },
+    "/projects": {
+      "file": "projects.html",
+      "title": "Architecture Projects in Nepal | OSD2",
+      "description": "Explore OSD2 projects in Nepal, including Dipayal High Court, Chitwan District Court, Hotel Mystic, and commercial and residential buildings."
+    },
+    "/career": {
+      "file": "career.html",
+      "title": "Careers in Architecture & Engineering | OSD2",
+      "description": "Interested in working with OSD2 in Kathmandu? Send your CV for future opportunities in architecture, engineering and construction."
+    },
+    "/contacts": {
+      "file": "contacts.html",
+      "title": "Contact OSD2 | Banasthali, Kathmandu",
+      "description": "Contact OSD2 in Banasthali, Kathmandu to request a consultation. Call +977 9851246689, email osddevelopers@gmail.com or send us a message."
+    }
+  }
+}

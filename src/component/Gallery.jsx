@@ -34,8 +34,8 @@ const Gallery = () => {
       <ul className="gallery-track" ref={track}>
         {gallery.map((g, i) => (
           <li key={g.title}>
-            <button type="button" onClick={() => setActive(i)}>
-              <span className="gallery-media"><img src={g.src} alt="" loading="lazy" /></span>
+            <button type="button" onClick={() => setActive(i)} aria-label={g.title}>
+              <span className="gallery-media"><img src={g.src} alt={g.title} loading="lazy" /></span>
               <span className="gallery-caption">{g.title}</span>
             </button>
           </li>

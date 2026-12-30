@@ -5,9 +5,9 @@ import Lightbox from './Lightbox'
 import { ArrowLink, SectionHead } from './Shared'
 
 const ProjectCard = ({ project, onOpen }) => (
-  <button type="button" className="project-card" onClick={onOpen}>
+  <button type="button" className="project-card" onClick={onOpen} aria-label={`${project.title}, ${project.category}`}>
     <span className="project-media">
-      <img src={project.src} alt="" loading="lazy" style={{ objectPosition: project.pos }} />
+      <img src={project.src} alt={`${project.title} by OSD2`} loading="lazy" style={{ objectPosition: project.pos }} />
       <span className="project-zoom"><LuMaximize2 aria-hidden="true" /></span>
     </span>
     <span className="project-meta">
